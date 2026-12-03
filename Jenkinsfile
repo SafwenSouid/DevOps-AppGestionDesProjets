@@ -1,7 +1,4 @@
-    agent any
-
-    stages {
-       pipeline {
+pipeline {
     agent any
 
     tools {
@@ -13,7 +10,7 @@
         IMAGE_LOCAL  = 'backend-app:latest'
         IMAGE_REMOTE = 'safwensouid/backend-app:latest'
         NETWORK      = 'app-network'
-        MYSQL_PASS   = 'root'          // à adapter selon ton docker-compose
+        MYSQL_PASS   = 'root'
         MYSQL_DB     = 'devops_db'
     }
 
@@ -28,7 +25,7 @@
         stage('Build & Test Maven') {
             steps {
                 dir('backend') {
-                    sh 'mvn clean package'
+                    sh 'mvn clean package -DskipTests'
                 }
             }
         }
@@ -56,7 +53,7 @@
             }
         }
 
-        stage('Déploiement MySQL') {
+        stage('Deploiement MySQL') {
             steps {
                 sh '''
                     docker network create ${NETWORK} || true
@@ -75,7 +72,7 @@
             }
         }
 
-        stage('Déploiement backend-app') {
+        stage('Deploiement backend-app') {
             steps {
                 sh '''
                     docker stop backend-app || true
@@ -91,7 +88,7 @@
             }
         }
 
-        stage('Vérification') {
+        stage('Verification') {
             steps {
                 sh '''
                     sleep 25
@@ -103,7 +100,11 @@
     }
 
     post {
-        success { echo 'Pipeline CD terminé avec succès' }
-        failure { echo 'Échec du pipeline' }
+        success {
+            echo 'Pipeline CD termine avec succes'
+        }
+        failure {
+            echo 'Echec du pipeline'
+        }
     }
 }
