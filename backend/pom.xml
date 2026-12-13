@@ -35,7 +35,7 @@
         <sonar.host.url>http://localhost:9000</sonar.host.url>
         <sonar.projectKey>gestion-projets-backend</sonar.projectKey>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
-        <sonar.projectKey>appgestionprojets</sonar.projectKey>
+        <sonar.projectKey>gestion-projets-backend</sonar.projectKey>
     </properties>
     <dependencies>
         <dependency>
